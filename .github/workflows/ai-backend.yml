@@ -75,14 +75,14 @@ jobs:
                   compact = "".join(raw.split())
                   compact += "=" * (-len(compact) % 4)
                   text = base64.b64decode(compact).decode("utf-8")
-              assert "[gdrive]" in text
+              assert "[gdrive_wadoum]" in text
               path = os.path.expanduser("~/.config/rclone/rclone.conf")
               fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
               with os.fdopen(fd, "w") as f:
                   f.write(text)
               print("Configuration rclone restaurée (remote gdrive présent).")
           except Exception:
-              print("::warning::RCLONE_CONFIG invalide (Base64 d'un fichier rclone avec un remote [gdrive] attendu).")
+              print("::warning::RCLONE_CONFIG invalide (Base64 d'un fichier rclone avec un remote [gdrive_wadoum] attendu).")
           PY
           # Diagnostic non bloquant : le chat IA doit rester disponible même si Drive a un souci
           rclone lsd gdrive: --max-depth 0 > /dev/null 2>&1 && echo "✅ Google Drive accessible" || echo "::warning::Google Drive inaccessible (jeton OAuth expiré ?)"
