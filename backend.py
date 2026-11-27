@@ -45,7 +45,7 @@ class CatchAllErrors(BaseHTTPMiddleware):
 app.add_middleware(CatchAllErrors)          # ajouté AVANT le CORS = plus interne
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://goangel.dpdns.org", "https://www.goangel.dpdns.org"],
+    allow_origins=["https://goangelia.de5.net", "https://www.goangelia.de5.net"],
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
