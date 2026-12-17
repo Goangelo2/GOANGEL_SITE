@@ -17,7 +17,7 @@ const ERRORS = {
   "auth/network-request-failed": "Problème de connexion réseau. Vérifiez votre internet.",
   "auth/configuration-not-found": "Configuration Firebase incomplète : activez « Email/Password » dans Authentication > Sign-in method.",
   "auth/operation-not-allowed": "Connexion Email/Password désactivée dans la console Firebase.",
-  "auth/unauthorized-domain": "Domaine non autorisé : ajoutez goangel.dpdns.org dans Authentication > Settings > Authorized domains."
+  "auth/unauthorized-domain": "Domaine non autorisé : ajoutez goangelia.de5.net dans Authentication > Settings > Authorized domains."
 };
 const friendly = e => new Error(ERRORS[e && e.code] || (e && e.message) || "Erreur inconnue.");
 

@@ -124,10 +124,10 @@ jobs:
           nohup ./cloudflared tunnel run --token "$CLOUDFLARE_TUNNEL_TOKEN" > tunnel.log 2>&1 &
           echo $! > tunnel.pid
           sleep 10
-          if curl -sf --max-time 15 https://api.goangel.dpdns.org/api/health > /dev/null; then
-            echo "✅ BACKEND ACCESSIBLE PUBLIQUEMENT SUR https://api.goangel.dpdns.org"
+          if curl -sf --max-time 15 https://api.goangelia.de5.net/api/health > /dev/null; then
+            echo "✅ BACKEND ACCESSIBLE PUBLIQUEMENT SUR https://api.goangelia.de5.net"
           else
-            echo "::warning::api.goangel.dpdns.org ne répond pas encore (vérifier tunnel.log et le DNS Cloudflare)."
+            echo "::warning::api.goangelia.de5.net ne répond pas encore (vérifier tunnel.log et le DNS Cloudflare)."
             tail -n 20 tunnel.log || true
           fi
 
@@ -168,7 +168,7 @@ jobs:
 
             # 3) Toutes les 5 min : l'API doit répondre depuis Internet (via Cloudflare)
             if [ $((TICK % 10)) -eq 0 ]; then
-              if curl -sf --max-time 15 https://api.goangel.dpdns.org/api/health > /dev/null; then
+              if curl -sf --max-time 15 https://api.goangelia.de5.net/api/health > /dev/null; then
                 PUB_FAILS=0
               else
                 PUB_FAILS=$((PUB_FAILS + 1)); echo "⚠️ API publique injoignable ($PUB_FAILS/3)"
