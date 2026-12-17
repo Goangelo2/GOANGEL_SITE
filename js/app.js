@@ -5,7 +5,7 @@ import { updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { notify, ApiError, NETWORK_MSG, friendlyError } from "./notify.js";
 import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const API = "https://api.goangelia.de5.net";
+const API = "https://api.goangel.dpdns.org";
 const CLOUDINARY_URL = "https://api.cloudinary.com/v1_1/gkiui3xc/image/upload";
 const CLOUDINARY_PRESET = "goangel_unsigned";
 const VERSION_POLL_MS = 3000;          // le site demande « le catalogue a-t-il changé ? » (réponse minuscule)

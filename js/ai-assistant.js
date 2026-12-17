@@ -1,6 +1,6 @@
 // 🤖 Assistant IA — appelle l'API (FastAPI + Ollama) via l'URL ABSOLUE du tunnel Cloudflare
-const AI_API_URL = "https://api.goangelia.de5.net/api/chat";
-const AI_HEALTH_URL = "https://api.goangelia.de5.net/api/health";
+const AI_API_URL = "https://api.goangel.dpdns.org/api/chat";
+const AI_HEALTH_URL = "https://api.goangel.dpdns.org/api/health";
 
 function initUI() {
   if (document.getElementById('ai-widget')) return;
