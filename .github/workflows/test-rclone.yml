@@ -1,33 +1,50 @@
-name: Test Rclone Upload (Site)
+name: Test rclone gdrive
 
 on:
   workflow_dispatch:
 
 jobs:
-  test-upload:
+  test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
       - name: Install rclone
-        run: curl -fsSL https://rclone.org/install.sh | sudo bash
+        run: |
+          curl -fsSL https://rclone.org/install.sh | sudo bash
+          rclone version
 
-      - name: Configure rclone
+      - name: Configure rclone (gdrive)
         env:
           RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG }}
         run: |
+          if [ -z "$RCLONE_CONFIG_B64" ]; then
+            echo "::error::RCLONE_CONFIG manquant"
+            exit 1
+          fi
           mkdir -p ~/.config/rclone
           echo "$RCLONE_CONFIG_B64" | base64 -d > ~/.config/rclone/rclone.conf
-          echo "── Remotes disponibles ──"
+          echo "── remotes ──"
           rclone listremotes
-          echo "── Espace du compte ──"
+          echo "── test gdrive ──"
+          rclone lsd gdrive: --max-depth 0 || { echo "::error::Accès gdrive: impossible"; exit 1; }
+          echo "── quota ──"
           rclone about gdrive:
 
-      - name: Create and upload test file
+      - name: Envoyer un message texte sur Google Drive
         run: |
-          TS=$(date -u +%Y%m%d_%H%M%S)
-          echo "Test GOANGEL_SITE rclone OK - $TS" > /tmp/test_site_$TS.txt
-          rclone copy /tmp/test_site_$TS.txt gdrive:goangel_test_site/ --verbose
-          echo "── Contenu de goangel_test_site ──"
-          rclone ls gdrive:goangel_test_site/
+          mkdir -p /tmp/test
+          printf '%s\n' \
+            "GOANGEL SITE — Test rclone OK" \
+            "Date   : $(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            "Compte : Defoghangm@gmail.com" \
+            "Repo   : Goangelo2/GOANGEL_SITE" \
+            "Runner : ${{ github.run_id }}" \
+            > /tmp/test/message.txt
+          rclone copy /tmp/test gdrive:goangel_site_test --progress
+          echo "── listing distant ──"
+          rclone ls gdrive:goangel_site_test
+
+      - name: Nettoyage config
+        if: always()
+        run: rm -f ~/.config/rclone/rclone.conf
